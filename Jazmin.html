@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reseña Histórica | Unidad Educativa Carmen Mora de Encalada</title>
+    <meta name="description" content="Historia, hitos, autoridades y legado de la Unidad Educativa Carmen Mora de Encalada (Pasaje, El Oro, Ecuador). 61 años formando generaciones (1965–2026).">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Playfair Display (para un toque académico y elegante) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Configuración de Tailwind con la paleta institucional -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0f2544',
+                            dark: '#09172b',
+                            light: '#173660',
+                        },
+                        gold: {
+                            DEFAULT: '#d4a017',
+                            light: '#f1c40f',
+                            dark: '#b3860d',
+                            soft: '#fdf8e6',
+                        },
+                        steel: {
+                            DEFAULT: '#1e4976',
+                            light: '#2d68a5',
+                        },
+                        cream: '#f8fafc',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- Estilos personalizados para animaciones, scrollbar y modo presentación -->
+    <style>
+        /* Animaciones de entrada al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-32px);
+            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(32px);
+            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Patrón de fondo sutil para el Hero */
+        .hero-pattern {
+            background-color: #0f2544;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(212, 160, 23, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(30, 73, 118, 0.65) 0%, transparent 50%),
+                linear-gradient(135deg, #09172b 0%, #0f2544 55%, #1e4976 100%);
+        }
+
+        /* Barra de progreso de lectura */
+        #reading-progress {
+            width: 0%;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Efecto de resaltado temporal en modo presentación */
+        .slide-active-ring {
+            box-shadow: inset 0 0 0 3px rgba(212, 160, 23, 0.6);
+            transition: box-shadow 0.4s ease;
+        }
+
+        /* Scrollbar elegante */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e4976;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4a017;
+        }
+
+        /* Transición suave para tarjetas */
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 32px -12px rgba(15, 37, 68, 0.15);
+            border-color: rgba(212, 160, 23, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-cream text-slate-800 font-sans antialiased selection:bg-gold/30 selection:text-navy">
+
+    <!-- Barra de progreso de lectura fija -->
+    <div class="fixed top-0 left-0 right-0 h-1 bg-navy-dark/20 z-[60]">
+        <div id="reading-progress" class="h-full bg-gradient-to-r from-gold-dark via-gold to-gold-light"></div>
+    </div>
+
+    <!-- Navegación fija (Sticky Navbar) -->
+    <header id="navbar" class="fixed top-1 left-0 right-0 z-50 transition-all duration-300 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <nav class="bg-navy/95 backdrop-blur-md text-white rounded-2xl shadow-lg border border-white/10 px-4 sm:px-6 py-3 flex items-center justify-between">
+                <!-- Logo / Nombre -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center shadow-inner flex-shrink-0 group-hover:scale-105 transition-transform">
+                        <!-- Icono SVG Institucional -->
+                        <svg class="w-6 h-6 text-navy-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-serif font-bold text-sm sm:text-base tracking-wide text-white">UE Carmen Mora</span>
+                        <span class="block text-[10px] sm:text-xs text-gold-light font-medium uppercase tracking-wider">Pasaje · 1965–2026</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de navegación en PC -->
+                <div class="hidden lg:flex items-center gap-1 xl:gap-2 text-sm font-medium text-slate-200">
+                    <a href="#origen" class="px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-gold-light transition-colors">Origen</a>
+                    <a href="#nacionalizacion" class="px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-gold-light transition-colors">Deporte</a>
+                    <a href="#edificio" class="px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-gold-light transition-colors">Campus</a>
+                    <a href="#academico" class="px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-gold-light transition-colors">Oferta</a>
+                    <a href="#linea-tiempo" class="px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-gold-light transition-colors">Hitos</a>
+                    <a href="#rectores" class="px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-gold-light transition-colors">Autoridades</a>
+                    <a href="#presente" class="px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-gold-light transition-colors">Actualidad</a>
+                </div>
+
+                <!-- Acciones: Botón Modo Presentación + Menú Hamburguesa -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="toggle-presentation-btn" onclick="togglePresentationMode()" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-gold hover:bg-gold-light text-navy-dark font-semibold text-xs sm:text-sm transition-all shadow-md hover:shadow-lg cursor-pointer" title="Activar modo diapositivas">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                        <span class="hidden sm:inline" id="pres-btn-text">Presentación</span>
+                    </button>
+
+                    <!-- Botón Menú Móvil -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors" aria-label="Abrir menú">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Menú desplegable móvil -->
+            <div id="mobile-menu" class="hidden lg:hidden mt-2 bg-navy/98 backdrop-blur-md text-white rounded-2xl shadow-xl border border-white/10 p-3 space-y-1">
+                <a href="#origen" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-gold-light text-sm font-medium">Origen Municipal (1965)</a>
+                <a href="#nacionalizacion" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-gold-light text-sm font-medium">Nacionalización y Deporte</a>
+                <a href="#edificio" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-gold-light text-sm font-medium">Terrenos y Edificio Monumental</a>
+                <a href="#academico" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-gold-light text-sm font-medium">Evolución Académica</a>
+                <a href="#linea-tiempo" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-gold-light text-sm font-medium">Línea de Tiempo (1965–2026)</a>
+                <a href="#rectores" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-gold-light text-sm font-medium">Cronología de Rectorados</a>
+                <a href="#infraestructura" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-gold-light text-sm font-medium">Infraestructura (2019–2023)</a>
+                <a href="#presente" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-gold-light text-sm font-medium">Vida Estudiantil y Actualidad</a>
+                <a href="#metodologia" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white/10 hover:text-gold-light text-sm font-medium">Nota Metodológica</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Controles flotantes del Modo Presentación -->
+    <div id="presentation-controls" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-3 bg-navy-dark/95 backdrop-blur-md text-white px-4 py-2.5 rounded-2xl shadow-2xl border border-gold/40">
+        <button onclick="prevSlide()" class="p-2 rounded-xl bg-white/10 hover:bg-gold hover:text-navy-dark transition-colors cursor-pointer" title="Diapositiva anterior (Flecha Izquierda)">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+        </button>
+        <div class="px-3 text-center min-w-[110px]">
+            <span id="slide-counter" class="block text-xs font-bold text-gold-light tracking-wider">1 / 10</span>
+            <span id="slide-name" class="block text-[11px] text-slate-300 truncate max-w-[130px]">Portada</span>
+        </div>
+        <button onclick="nextSlide()" class="p-2 rounded-xl bg-white/10 hover:bg-gold hover:text-navy-dark transition-colors cursor-pointer" title="Siguiente diapositiva (Flecha Derecha)">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+        </button>
+        <div class="h-6 w-px bg-white/20 mx-1"></div>
+        <button onclick="togglePresentationMode()" class="p-2 rounded-xl bg-red-500/20 hover:bg-red-500 text-red-200 hover:text-white transition-colors cursor-pointer" title="Salir del modo presentación">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- =========================================================
+         1. HERO / PORTADA
+         ========================================================= -->
+    <section id="inicio" data-slide-title="Portada" class="slide-section hero-pattern relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden text-white">
+        <!-- Elementos decorativos de fondo -->
+        <div class="absolute top-20 right-0 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 left-0 w-80 h-80 bg-steel-light/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Texto Principal -->
+                <div class="lg:col-span-7 text-center lg:text-left reveal active">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-gold/40 text-gold-light text-xs sm:text-sm font-medium mb-6 backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                        Código AMIE 07H00821 &nbsp;|&nbsp; Sostenimiento Fiscal
+                    </div>
+                    
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-4">
+                        Unidad Educativa<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-amber-300">Carmen Mora de Encalada</span>
+                    </h1>
+                    
+                    <p class="text-lg sm:text-xl text-slate-200 font-light mb-3 flex items-center justify-center lg:justify-start gap-2">
+                        <svg class="w-5 h-5 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        Pasaje, Provincia de El Oro, Ecuador
+                    </p>
+                    
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        <strong class="text-white font-semibold">«61 años formando generaciones» (1965–2026).</strong> 
+                        De Instituto Municipal de Comercio y Administración a referente académico, técnico y deportivo del cantón Pasaje.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#origen" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gold hover:bg-gold-light text-navy-dark font-bold text-sm sm:text-base shadow-lg hover:shadow-gold/25 transition-all flex items-center justify-center gap-2">
+                            Explorar la historia
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                            </svg>
+                        </a>
+                        <button onclick="startPresentation()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2 cursor-pointer backdrop-blur-sm">
+                            <svg class="w-5 h-5 text-gold-light" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            Iniciar modo presentación
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ilustración Vectorial Institucional / Emblema Conmemorativo -->
+                <!-- Para usar una foto real de portada, reemplaza este bloque SVG por:
+                     <img src="img/portada-colegio.jpg" alt="Unidad Educativa Carmen Mora de Encalada" class="rounded-3xl shadow-2xl border-2 border-gold/40 w-full h-auto object-cover"> -->
+                <div class="lg:col-span-5 flex justify-center reveal-right active">
+                    <div class="relative w-full max-w-md bg-white/5 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl text-center">
+                        <div class="w-40 h-40 sm:w-48 sm:h-48 mx-auto mb-5 relative">
+                            <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Laurel y círculo exterior -->
+                                <circle cx="100" cy="100" r="92" fill="none" stroke="#d4a017" stroke-width="3" stroke-dasharray="6 4"/>
+                                <circle cx="100" cy="100" r="82" fill="#09172b" stroke="#f1c40f" stroke-width="2"/>
+                                <!-- Fachada estilizada académica -->
+                                <path d="M48 128 L152 128 L152 136 L48 136 Z" fill="#d4a017"/>
+                                <path d="M56 84 L100 54 L144 84 Z" fill="#1e4976" stroke="#f1c40f" stroke-width="2"/>
+                                <!-- Columnas -->
+                                <rect x="64" y="88" width="10" height="40" rx="2" fill="#f8fafc"/>
+                                <rect x="85" y="88" width="10" height="40" rx="2" fill="#f8fafc"/>
+                                <rect x="106" y="88" width="10" height="40" rx="2" fill="#f8fafc"/>
+                                <rect x="127" y="88" width="10" height="40" rx="2" fill="#f8fafc"/>
+                                <!-- Libro abierto -->
+                                <path d="M100 144 C90 138 75 138 66 144 L66 158 C75 152 90 152 100 158 C110 152 125 152 134 158 L134 144 C125 138 110 138 100 144 Z" fill="#f1c40f"/>
+                                <!-- Estrella superior -->
+                                <polygon points="100,26 104,37 116,37 106,44 110,55 100,48 90,55 94,44 84,37 96,37" fill="#f1c40f"/>
+                            </svg>
+                        </div>
+                        <h2 class="font-serif text-2xl font-bold text-gold-light tracking-wide">61.º Aniversario</h2>
+                        <p class="text-sm text-slate-300 mt-1">Octubre de 2026 &middot; Pasaje, El Oro</p>
+                        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+                            <span>Calle José Ochoa León y Av. Jubones</span>
+                            <span class="px-2.5 py-1 rounded-md bg-gold/20 text-gold-light font-semibold">Desde 1965</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         2. TARJETAS DE DATOS CLAVE (KPIs ANIMADOS)
+         ========================================================= -->
+    <section class="relative -mt-12 sm:-mt-16 z-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <!-- KPI 1 -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-xl border border-slate-100 card-hover text-center reveal">
+                    <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-navy/5 text-navy flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <div class="font-serif text-3xl sm:text-4xl font-extrabold text-navy counter" data-target="1965">0</div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Año de fundación</div>
+                </div>
+
+                <!-- KPI 2 -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-xl border border-slate-100 card-hover text-center reveal">
+                    <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-gold/15 text-gold-dark flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div class="font-serif text-3xl sm:text-4xl font-extrabold text-gold-dark"><span class="counter" data-target="61">0</span></div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Años de historia (oct. 2026)</div>
+                </div>
+
+                <!-- KPI 3 -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-xl border border-slate-100 card-hover text-center reveal">
+                    <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-steel/10 text-steel flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <div class="font-serif text-3xl sm:text-4xl font-extrabold text-navy counter" data-target="65">0</div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Matrícula inicial (1965)</div>
+                </div>
+
+                <!-- KPI 4 -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-xl border border-slate-100 card-hover text-center reveal">
+                    <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-navy/5 text-navy flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                        </svg>
+                    </div>
+                    <div class="font-serif text-3xl sm:text-4xl font-extrabold text-navy counter" data-target="368">0</div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Bachilleres graduados (2024–2025)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         3. ORIGEN MUNICIPAL Y FUNDACIÓN (1965)
+         ========================================================= -->
+    <section id="origen" data-slide-title="Origen y Fundación (1965)" class="slide-section py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-gold/15 text-gold-dark text-xs font-bold uppercase tracking-wider mb-3">Capítulo I &middot; 1965</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mb-4">Origen Municipal y Fundación</h2>
+                <p class="text-slate-600 leading-relaxed">
+                    Históricamente conocido como Colegio Técnico Nacional y registrado como Colegio de Bachillerato, nació de una sesión histórica del Ilustre Consejo Cantonal de Pasaje el <strong>3 de febrero de 1965</strong> como un Instituto Municipal de Comercio y Administración.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Columna izquierda: Historia y Resolución -->
+                <div class="lg:col-span-7 space-y-6 reveal-left">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-navy mb-3 flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-navy text-gold-light flex items-center justify-center text-sm font-sans font-bold">1</span>
+                            En honor a doña Carmen Mora de Encalada
+                        </h3>
+                        <p class="text-slate-600 leading-relaxed mb-4">
+                            El cabildo pasajeño resolvió bautizar la nueva institución con el nombre de <strong>doña Carmen Mora de Encalada</strong>, distinguida matrona orense vinculada a la tradicional familia Encalada de Pasaje, en reconocimiento a su espíritu cívico y cualidades humanas.
+                        </p>
+                        <div class="grid sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
+                            <div class="bg-cream rounded-2xl p-4 border border-slate-100">
+                                <span class="text-xs font-bold uppercase text-gold-dark tracking-wider">Inicio de labores</span>
+                                <p class="font-semibold text-navy mt-1">Mayo de 1965</p>
+                                <p class="text-xs text-slate-600 mt-1">Año lectivo 1965–1966 con <strong>65 alumnos</strong> bajo el primer rector fundador, <strong>Prof. Juan Arévalo Ordoñez</strong>.</p>
+                            </div>
+                            <div class="bg-cream rounded-2xl p-4 border border-slate-100">
+                                <span class="text-xs font-bold uppercase text-steel tracking-wider">Aval Estatal</span>
+                                <p class="font-semibold text-navy mt-1">Resolución N.º 1912</p>
+                                <p class="text-xs text-slate-600 mt-1">29 de octubre de 1965, emitida por el ministro <strong>Dr. César Jaramillo Pérez</strong> (primer curso diurno de Comercio y Administración).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Marcador de imagen estilizado -->
+                    <!-- Reemplazar con foto histórica si se dispone: <img src="img/fundacion-1965.jpg" alt="Fundación 1965" class="w-full h-56 object-cover rounded-3xl"> -->
+                    <div class="bg-gradient-to-r from-navy to-steel rounded-3xl p-6 text-white flex flex-col sm:flex-row items-center gap-5 shadow-md">
+                        <div class="w-16 h-16 rounded-2xl bg-white/10 border border-gold/40 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-8 h-8 text-gold-light" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-serif font-bold text-lg text-gold-light">Fuentes y rigor histórico</h4>
+                            <p class="text-sm text-slate-200 mt-1">
+                                Esta reseña contrasta registros del Ministerio de Educación, Consejo Nacional Electoral, prensa regional (<em>Diario Correo</em> y <em>MP Noticias</em>) y crónicas digitales de la comunidad carmelina.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: Corporación Municipal Fundadora -->
+                <div class="lg:col-span-5 reveal-right">
+                    <div class="bg-navy text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-white/10 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-gold/10 rounded-full blur-2xl"></div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-light">3 de febrero de 1965</span>
+                        <h3 class="font-serif text-2xl font-bold mt-1 mb-6">Corporación Municipal Fundadora</h3>
+
+                        <div class="space-y-4">
+                            <div class="bg-white/10 rounded-2xl p-4 border border-gold/30">
+                                <span class="text-[11px] uppercase tracking-wider text-gold-light font-semibold">Presidente del Consejo</span>
+                                <p class="font-semibold text-base mt-0.5">Sr. Alberto Serrano Zambrano</p>
+                            </div>
+
+                            <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+                                <span class="text-[11px] uppercase tracking-wider text-gold-light font-semibold block mb-2">Concejales</span>
+                                <ul class="space-y-1.5 text-sm text-slate-200">
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Sr. Jacinto De la Rosa</li>
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Sr. Galo García Vallejo</li>
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Sr. Clemente Vaca Heredia</li>
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Sr. Agrecio Lomas Villacrés</li>
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Sr. Héctor Encalada Sánchez</li>
+                                    <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Sr. Julio Amaya Cabrera</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-white/10 rounded-2xl p-4 border border-white/15">
+                                <span class="text-[11px] uppercase tracking-wider text-gold-light font-semibold">Secretario</span>
+                                <p class="font-semibold text-base mt-0.5">Sr. Alejandro Campoverde Andrade</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         4. NACIONALIZACIÓN Y PROYECCIÓN DEPORTIVA (1969–1977)
+         ========================================================= -->
+    <section id="nacionalizacion" data-slide-title="Nacionalización y Deporte" class="slide-section py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-100/80 border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-navy/10 text-navy text-xs font-bold uppercase tracking-wider mb-3">Capítulo II &middot; 1969–1977</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mb-4">Nacionalización y Proyección Deportiva</h2>
+                <p class="text-slate-600 leading-relaxed">
+                    El paso al sostenimiento fiscal aseguró estabilidad institucional, mientras que en las canchas el nombre del colegio hizo historia en el fútbol profesional ecuatoriano.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Tarjeta Nacionalización -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 card-hover reveal-left">
+                    <div class="w-12 h-12 rounded-2xl bg-navy text-gold-light flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-navy mb-3">Decreto Ejecutivo N.º 2009</h3>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        En octubre de 1969, el presidente de la República, <strong>Dr. José María Velasco Ibarra</strong>, suscribió el <strong>Decreto N.º 2009</strong>, disponiendo que el plantel pasara a depender del Estado fiscal a partir del <strong>1 de abril de 1970</strong>.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed mb-5">
+                        Tras la nacionalización, el cuerpo docente continuó en sus funciones luego de cumplir los requisitos de la Ley de Escalafón y Sueldos del Magisterio Nacional.
+                    </p>
+                    <div class="bg-gold-soft border-l-4 border-gold rounded-r-xl p-4 text-sm text-slate-700">
+                        <strong class="text-navy">Nota sobre fechas:</strong> Las crónicas escolares presentan una leve discrepancia sobre el día exacto de la firma: un blog institucional consigna el <strong>1 de octubre de 1969</strong> y otro el <strong>10 de octubre de 1969</strong>. En la práctica, el colegio celebra sus fiestas de aniversario en torno al <strong>12 de octubre</strong>.
+                    </div>
+                </div>
+
+                <!-- Tarjeta Club Deportivo -->
+                <div class="bg-gradient-to-br from-navy to-steel text-white rounded-3xl p-6 sm:p-8 shadow-xl card-hover reveal-right relative overflow-hidden">
+                    <div class="absolute -bottom-10 -right-10 opacity-10">
+                        <svg class="w-56 h-56" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="12" cy="12" r="10"/>
+                        </svg>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 rounded-2xl bg-gold text-navy-dark flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold mb-3">Club Deportivo Carmen Mora de Encalada (1971)</h3>
+                        <p class="text-slate-200 leading-relaxed mb-5">
+                            Creado por estudiantes y profesores del colegio, auspiciado por la familia Encalada y dirigido por el entonces rector, <strong>Prof. Carlos Falquez Batallas</strong>, el club dio el salto del ámbito estudiantil al fútbol profesional ecuatoriano.
+                        </p>
+                        
+                        <div class="space-y-3 mb-5">
+                            <div class="bg-white/10 rounded-xl p-3.5 flex items-center gap-3 border border-white/15">
+                                <span class="px-2.5 py-1 rounded-lg bg-gold text-navy-dark font-bold text-xs">1973</span>
+                                <span class="text-sm font-medium">Campeón de la Segunda Categoría de El Oro</span>
+                            </div>
+                            <div class="bg-white/10 rounded-xl p-3.5 flex items-center gap-3 border border-white/15">
+                                <span class="px-2.5 py-1 rounded-lg bg-gold text-navy-dark font-bold text-xs">1976-I</span>
+                                <span class="text-sm font-medium">Campeón de la Serie B de Ecuador y ascenso a la <strong>Serie A</strong></span>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-gold-light font-medium bg-navy-dark/50 rounded-xl p-3 border border-gold/25">
+                            En 1977, cumplidos seis años bajo el nombre del establecimiento educativo, el equipo adoptó la denominación de <strong>Bonita Banana Fútbol Club</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         5. ADQUISICIÓN DE TERRENOS Y EDIFICIO MONUMENTAL (1971–1979)
+         ========================================================= -->
+    <section id="edificio" data-slide-title="Terrenos y Edificio (1971–1979)" class="slide-section py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-gold/15 text-gold-dark text-xs font-bold uppercase tracking-wider mb-3">Capítulo III &middot; 1971–1979</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mb-4">Adquisición de Terrenos y Edificio Monumental</h2>
+                <p class="text-slate-600 leading-relaxed">
+                    Ubicado en la margen izquierda del Canal de Riego del H. Concejo Provincial de El Oro —frente a la calle José Ochoa León, vía hacia Loma de Franco—, el campus propio se consolidó en cuatro etapas históricas.
+                </p>
+            </div>
+
+            <!-- Resumen de financiamiento inicial (1971–1972) -->
+            <div class="bg-navy text-white rounded-3xl p-6 sm:p-8 mb-12 shadow-lg reveal">
+                <h3 class="font-serif text-xl font-bold text-gold-light mb-5 text-center sm:text-left">Financiamiento inicial (1971–1972)</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+                        <span class="text-xs text-slate-300 block">Presupuesto propio (1971)</span>
+                        <span class="font-serif text-xl sm:text-2xl font-bold text-white mt-1 block">S/. 1.020,00</span>
+                    </div>
+                    <div class="bg-white/10 rounded-2xl p-4 border border-gold/30">
+                        <span class="text-xs text-gold-light block">Donación popular (1971)</span>
+                        <span class="font-serif text-xl sm:text-2xl font-bold text-gold-light mt-1 block">S/. 50.000,00</span>
+                    </div>
+                    <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+                        <span class="text-xs text-slate-300 block">Ministerio de Educación</span>
+                        <span class="font-serif text-xl sm:text-2xl font-bold text-white mt-1 block">S/. 100.000,00</span>
+                    </div>
+                    <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+                        <span class="text-xs text-slate-300 block">I. Municipalidad (1972)</span>
+                        <span class="font-serif text-xl sm:text-2xl font-bold text-white mt-1 block">S/. 70.000,00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Etapas en cuadrícula -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Etapa 1 -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm card-hover reveal">
+                    <span class="inline-block px-3 py-1 rounded-full bg-navy text-gold-light text-xs font-bold mb-4">Etapa 1 &middot; 10 ago 1972</span>
+                    <h4 class="font-serif text-lg font-bold text-navy mb-2">Primera compra</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                        Lote inicial por <strong>S/. 313.000,00</strong>, con predios del Sr. Luis Felipe Barriga Lavayen y de la familia Lavanda.
+                    </p>
+                    <p class="text-xs bg-amber-50 text-amber-900 border border-amber-200 rounded-xl p-2.5">
+                        <em>Observación:</em> La transcripción digital fuente registra «28 m²», probable error tipográfico frente al monto y escala del proyecto.
+                    </p>
+                </div>
+
+                <!-- Etapa 2 -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm card-hover reveal">
+                    <span class="inline-block px-3 py-1 rounded-full bg-navy text-gold-light text-xs font-bold mb-4">Etapa 2 &middot; 1973</span>
+                    <h4 class="font-serif text-lg font-bold text-navy mb-2">Segunda compra</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Ante la densidad arquitectónica requerida, se adquirieron <strong>9.000 metros cuadrados</strong> adicionales mediante escritura pública celebrada con el Sr. Luis Felipe Barriga.
+                    </p>
+                </div>
+
+                <!-- Etapa 3 -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm card-hover reveal">
+                    <span class="inline-block px-3 py-1 rounded-full bg-navy text-gold-light text-xs font-bold mb-4">Etapa 3 &middot; 1975–1978</span>
+                    <h4 class="font-serif text-lg font-bold text-navy mb-2">Diseño y construcción</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Planos del <strong>Arq. Gilberto Oramas González</strong> por <strong>S/. 14.000.000,00</strong>. Colaboración del Ing. Olmedo Roldán Sandoval y ejecución del DECE. Hubo una tercera compra en 1977 antes de concluir en 1978.
+                    </p>
+                </div>
+
+                <!-- Etapa 4 -->
+                <div class="bg-white rounded-3xl p-6 border-2 border-gold shadow-md card-hover reveal">
+                    <span class="inline-block px-3 py-1 rounded-full bg-gold text-navy-dark text-xs font-bold mb-4">Etapa 4 &middot; 1979</span>
+                    <h4 class="font-serif text-lg font-bold text-navy mb-2">Entrada en servicio</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                        Uno de los mejores edificios escolares del país en su época. Inició actividades atendiendo a:
+                    </p>
+                    <ul class="text-sm font-semibold text-navy space-y-1">
+                        <li>&bull; <span class="counter" data-target="1600">0</span> estudiantes</li>
+                        <li>&bull; 80 profesores</li>
+                        <li>&bull; 13 administrativos</li>
+                        <li>&bull; 7 trabajadores de servicio</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         6. EVOLUCIÓN ACADÉMICA Y OFERTA EDUCATIVA
+         ========================================================= -->
+    <section id="academico" data-slide-title="Oferta Educativa" class="slide-section py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-100/80 border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-5 reveal-left">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-navy/10 text-navy text-xs font-bold uppercase tracking-wider mb-3">Capítulo IV</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mb-4">Evolución Académica y Oferta Educativa</h2>
+                    <p class="text-slate-600 leading-relaxed mb-5">
+                        La trayectoria curricular refleja el tránsito desde la formación comercial clásica hacia el bachillerato en ciencias y la educación técnica contemporánea.
+                    </p>
+                    <div class="space-y-3 text-sm text-slate-700">
+                        <div class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-gold text-navy-dark font-bold flex items-center justify-center flex-shrink-0 text-xs mt-0.5">1</span>
+                            <p><strong>1965:</strong> Origen en <em>Comercio y Administración</em>.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-gold text-navy-dark font-bold flex items-center justify-center flex-shrink-0 text-xs mt-0.5">2</span>
+                            <p><strong>Especialidades tradicionales:</strong> Físico-Matemáticas, Química-Biológica y Ciencias Sociales.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-gold text-navy-dark font-bold flex items-center justify-center flex-shrink-0 text-xs mt-0.5">3</span>
+                            <p><strong>1988:</strong> Creación de la especialidad de <em>Informática</em>, hoy una de sus señas de identidad formativas.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 reveal-right">
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 card-hover">
+                            <div class="w-11 h-11 rounded-xl bg-navy/10 text-navy flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-navy mb-2">Bachillerato en Ciencias</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Formación científica y humanística integral orientada a la educación superior y el pensamiento crítico.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 card-hover">
+                            <div class="w-11 h-11 rounded-xl bg-gold/20 text-gold-dark flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-navy mb-2">Bachillerato Técnico</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-2">
+                                Concentra su oferta en dos figuras profesionales clave:
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-navy text-white text-xs font-semibold">Informática</span>
+                                <span class="px-3 py-1 rounded-lg bg-steel text-white text-xs font-semibold">Contabilidad</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 bg-white/90 border border-slate-200 rounded-2xl p-4 text-xs sm:text-sm text-slate-600">
+                        <strong class="text-navy">Nota sobre jornadas:</strong> Aunque diversos directorios educativos en línea listan el plantel bajo sostenimiento fiscal con filtros genéricos de jornadas, los documentos verificados no permiten precisar de forma concluyente cuáles jornadas específicas (matutina, vespertina o nocturna) operan actualmente, más allá de su autorización diurna original de 1965.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         7. LÍNEA DE TIEMPO INTERACTIVA (10 HITOS EXACTOS)
+         ========================================================= -->
+    <section id="linea-tiempo" data-slide-title="Línea de Tiempo (1965–2026)" class="slide-section py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-gold/15 text-gold-dark text-xs font-bold uppercase tracking-wider mb-3">Cronología</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mb-4">Hitos Históricos (1965–2026)</h2>
+                <p class="text-slate-600">Diez momentos fundamentales que definen seis décadas de trayectoria institucional.</p>
+            </div>
+
+            <!-- Contenedor vertical de la línea de tiempo -->
+            <div class="relative border-l-2 border-navy/20 ml-4 sm:ml-6 md:ml-1/2 space-y-8 pl-6 sm:pl-10">
+                <!-- Hito 1 -->
+                <div class="relative reveal">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-gold border-4 border-white shadow"></span>
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 card-hover">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-dark">3 de febrero de 1965</span>
+                        <h3 class="font-serif text-lg font-bold text-navy mt-1">Sesión fundacional del Concejo Cantonal de Pasaje</h3>
+                        <p class="text-sm text-slate-600 mt-1">Creación como Instituto Municipal de Comercio y Administración.</p>
+                    </div>
+                </div>
+                <!-- Hito 2 -->
+                <div class="relative reveal">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-navy border-4 border-white shadow"></span>
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 card-hover">
+                        <span class="text-xs font-bold uppercase tracking-wider text-steel">Mayo–octubre de 1965</span>
+                        <h3 class="font-serif text-lg font-bold text-navy mt-1">Inicio de clases y Resolución N.º 1912</h3>
+                        <p class="text-sm text-slate-600 mt-1">Matrícula inicial de 65 alumnos y autorización estatal.</p>
+                    </div>
+                </div>
+                <!-- Hito 3 -->
+                <div class="relative reveal">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-gold border-4 border-white shadow"></span>
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 card-hover">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-dark">1969–1970</span>
+                        <h3 class="font-serif text-lg font-bold text-navy mt-1">Decreto Ejecutivo N.º 2009</h3>
+                        <p class="text-sm text-slate-600 mt-1">Nacionalización del colegio, vigente desde el 1 de abril de 1970.</p>
+                    </div>
+                </div>
+                <!-- Hito 4 -->
+                <div class="relative reveal">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-navy border-4 border-white shadow"></span>
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 card-hover">
+                        <span class="text-xs font-bold uppercase tracking-wider text-steel">1971–1977</span>
+                        <h3 class="font-serif text-lg font-bold text-navy mt-1">Club Deportivo Carmen Mora de Encalada</h3>
+                        <p class="text-sm text-slate-600 mt-1">Campeón provincial (1973) y de Serie B (1976-I); disputó la Serie A.</p>
+                    </div>
+                </div>
+                <!-- Hito 5 -->
+                <div class="relative reveal">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-gold border-4 border-white shadow"></span>
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 card-hover">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-dark">1972–1979</span>
+                        <h3 class="font-serif text-lg font-bold text-navy mt-1">Compra de terrenos y construcción de la sede</h3>
+                        <p class="text-sm text-slate-600 mt-1">Edificio inaugurado en 1979 para 1.600 estudiantes.</p>
+                    </div>
+                </div>
+                <!-- Hito 6 -->
+                <div class="relative reveal">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-navy border-4 border-white shadow"></span>
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 card-hover">
+                        <span class="text-xs font-bold uppercase tracking-wider text-steel">1988</span>
+                        <h3 class="font-serif text-lg font-bold text-navy mt-1">Creación de la especialidad de Informática</h3>
+                        <p class="text-sm text-slate-600 mt-1">Orientación hacia la formación técnica tecnológica.</p>
+                    </div>
+                </div>
+                <!-- Hito 7 -->
+                <div class="relative reveal">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-amber-600 border-4 border-white shadow"></span>
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 card-hover">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Julio de 2019</span>
+                        <h3 class="font-serif text-lg font-bold text-navy mt-1">Alerta por deterioro de infraestructura</h3>
+                        <p class="text-sm text-slate-600 mt-1">Daños estructurales tras más de 40 años; riesgo para 1.686 alumnos.</p>
+                    </div>
+                </div>
+                <!-- Hito 8 -->
+                <div class="relative reveal">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-navy border-4 border-white shadow"></span>
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 card-hover">
+                        <span class="text-xs font-bold uppercase tracking-wider text-steel">12 de octubre de 2023</span>
+                        <h3 class="font-serif text-lg font-bold text-navy mt-1">Inauguración de cubierta metálica e iluminación LED</h3>
+                        <p class="text-sm text-slate-600 mt-1">Obra entregada por la Prefectura de El Oro en el patio del plantel.</p>
+                    </div>
+                </div>
+                <!-- Hito 9 -->
+                <div class="relative reveal">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-gold border-4 border-white shadow"></span>
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 card-hover">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-dark">12 de marzo de 2025</span>
+                        <h3 class="font-serif text-lg font-bold text-navy mt-1">Incorporación de la promoción 2024–2025</h3>
+                        <p class="text-sm text-slate-600 mt-1">Graduación de 368 bachilleres en Ciencias, Informática y Contabilidad.</p>
+                    </div>
+                </div>
+                <!-- Hito 10 -->
+                <div class="relative reveal">
+                    <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-gold border-4 border-white shadow ring-4 ring-gold/30"></span>
+                    <div class="bg-navy text-white rounded-2xl p-5 shadow-lg border border-gold/40">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-light">Octubre de 2026</span>
+                        <h3 class="font-serif text-lg font-bold mt-1">61.º aniversario institucional</h3>
+                        <p class="text-sm text-slate-200 mt-1">Celebración del Gran Pregón del Reencuentro Carmelino.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         8. CRONOLOGÍA DE RECTORADOS Y AUTORIDADES (BUSCABLE)
+         ========================================================= -->
+    <section id="rectores" data-slide-title="Rectorados y Autoridades" class="slide-section py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-100/80 border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+                <div>
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-navy/10 text-navy text-xs font-bold uppercase tracking-wider mb-3">Liderazgo</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy">Cronología de Rectorados y Autoridades</h2>
+                </div>
+                <!-- Buscador interactivo -->
+                <div class="relative w-full md:w-72">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input id="rector-search" type="text" placeholder="Buscar rector o período..." oninput="filterRectores()" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold">
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden reveal">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-navy text-white text-xs uppercase tracking-wider">
+                            <tr>
+                                <th class="py-4 px-5 font-semibold whitespace-nowrap">Período</th>
+                                <th class="py-4 px-5 font-semibold">Rector / Autoridad a cargo</th>
+                                <th class="py-4 px-5 font-semibold">Notas de gestión y observaciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rectores-tbody" class="divide-y divide-slate-100 text-sm">
+                            <!-- Llenado dinámicamente o estático filtrable -->
+                            <tr class="hover:bg-gold-soft/40 transition-colors">
+                                <td class="py-4 px-5 font-semibold text-navy whitespace-nowrap">1965–1966 / 1967</td>
+                                <td class="py-4 px-5 font-medium text-slate-900">Prof. Juan Arévalo Ordoñez</td>
+                                <td class="py-4 px-5 text-slate-600">Primer rector fundador. Una crónica ubica su renuncia en 1966 (donde además lo nombra por error «Juan Arévalo Ortiz») y otra extiende su gestión hasta 1967.</td>
+                            </tr>
+                            <tr class="hover:bg-gold-soft/40 transition-colors">
+                                <td class="py-4 px-5 font-semibold text-navy whitespace-nowrap">1966 / 1967–1979</td>
+                                <td class="py-4 px-5 font-medium text-slate-900">Prof. Carlos Falquez Batallas</td>
+                                <td class="py-4 px-5 text-slate-600">Ejerció 13 años según la crónica institucional; impulsó el edificio propio y dirigió el club deportivo. Renunció en junio de 1979 al ser electo legislador.</td>
+                            </tr>
+                            <tr class="hover:bg-gold-soft/40 transition-colors">
+                                <td class="py-4 px-5 font-semibold text-navy whitespace-nowrap">Jun.–nov. de 1979</td>
+                                <td class="py-4 px-5 font-medium text-slate-900">Lcdo. Ángel Valarezo Concha</td>
+                                <td class="py-4 px-5 text-slate-600">Encargo temporal en calidad de vicerrector titular.</td>
+                            </tr>
+                            <tr class="hover:bg-gold-soft/40 transition-colors">
+                                <td class="py-4 px-5 font-semibold text-navy whitespace-nowrap">Nov. de 1979–1983</td>
+                                <td class="py-4 px-5 font-medium text-slate-900">Prof. Jorge Carmona Flores</td>
+                                <td class="py-4 px-5 text-slate-600">Elegido en septiembre y posesionado el 28 de noviembre de 1979; dejó el cargo al ser electo presidente del Concejo de Pasaje.</td>
+                            </tr>
+                            <tr class="hover:bg-gold-soft/40 transition-colors">
+                                <td class="py-4 px-5 font-semibold text-navy whitespace-nowrap">1983–1989</td>
+                                <td class="py-4 px-5 font-medium text-slate-900">Lcda. Elisabeth Beltrán de Guerrero</td>
+                                <td class="py-4 px-5 text-slate-600">Asumió la conducción institucional desde el vicerrectorado titular.</td>
+                            </tr>
+                            <tr class="hover:bg-gold-soft/40 transition-colors">
+                                <td class="py-4 px-5 font-semibold text-navy whitespace-nowrap">Desde junio de 1989</td>
+                                <td class="py-4 px-5 font-medium text-slate-900">Dra. Carmita Jaramillo Ramón</td>
+                                <td class="py-4 px-5 text-slate-600">Designada por el Ministerio de Educación el 22 de junio de 1989.</td>
+                            </tr>
+                            <tr class="hover:bg-gold-soft/40 transition-colors">
+                                <td class="py-4 px-5 font-semibold text-navy whitespace-nowrap">1998</td>
+                                <td class="py-4 px-5 font-medium text-slate-900">Etapa de transición (supervisores)</td>
+                                <td class="py-4 px-5 text-slate-600">Pasaron brevemente Ing. José Idrovo, Ing. Alcides Espinoza, Prof. Vicente Cordero e Ing. Carlos Idrovo (como miembro del Consejo Directivo).</td>
+                            </tr>
+                            <tr class="hover:bg-gold-soft/40 transition-colors">
+                                <td class="py-4 px-5 font-semibold text-navy whitespace-nowrap">2003–enero de 2009</td>
+                                <td class="py-4 px-5 font-medium text-slate-900">Lcda. Elisabeth Beltrán de Guerrero, Mgs.</td>
+                                <td class="py-4 px-5 text-slate-600">Posesionada como rectora titular el 8 de julio de 2003 tras concurso de méritos y oposición.</td>
+                            </tr>
+                            <tr class="hover:bg-gold-soft/40 transition-colors">
+                                <td class="py-4 px-5 font-semibold text-navy whitespace-nowrap">Desde enero de 2009</td>
+                                <td class="py-4 px-5 font-medium text-slate-900">Ing. Irma Pazmiño García, Mgs.</td>
+                                <td class="py-4 px-5 text-slate-600">Exalumna carmelina; reemplazó a su antecesora el 8 de enero de 2009 y se posesionó oficialmente el 12 de enero de 2009.</td>
+                            </tr>
+                            <tr class="hover:bg-gold-soft/40 transition-colors">
+                                <td class="py-4 px-5 font-semibold text-navy whitespace-nowrap">Contemporáneo</td>
+                                <td class="py-4 px-5 font-medium text-slate-900">Lic. Iván Reyes, Lcdo. Pedro Segundo Morales Orellana, José Flores (2023) y Lic. Edmundo Ruiz (2025)</td>
+                                <td class="py-4 px-5 text-slate-600">Identificados en reportes de prensa y documentos académicos entre mediados de la década de 2010 y 2025 (sin fechas exactas de inicio/fin).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         9. DESAFÍOS DE INFRAESTRUCTURA Y REVITALIZACIÓN (2019–2023)
+         ========================================================= -->
+    <section id="infraestructura" data-slide-title="Infraestructura (2019–2023)" class="slide-section py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-gold/15 text-gold-dark text-xs font-bold uppercase tracking-wider mb-3">Capítulo V &middot; 2019–2023</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mb-4">Desafíos de Infraestructura y Revitalización</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm reveal-left">
+                    <span class="inline-block px-3 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold mb-4">31 de julio de 2019</span>
+                    <h3 class="font-serif text-2xl font-bold text-navy mb-3">Alerta por deterioro estructural</h3>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        Un reportaje de <em>Diario Correo</em> documentó graves daños tras más de cuatro décadas de uso, exponiendo a <strong>1.686 estudiantes</strong>: asentamiento frontal del bloque administrativo por filtraciones, desprendimientos de hormigón en losas y erosión en columnas.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        A ello se sumaban tuberías de agua potable de alrededor de 40 años, deficiencias eléctricas con bajones de tensión, filtraciones en el salón auditórium y deterioro del mobiliario. La Dirección de Riesgo del GAD Municipal recomendó la demolición del bloque administrativo y una evaluación estructural detallada.
+                    </p>
+                    <p class="text-sm font-medium text-navy bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+                        <strong>Respuesta comunitaria:</strong> El Comité Central de Padres de Familia organizó limpiezas, reparaciones de pupitres y donación de tuberías; la Dirección Distrital evacuó parcialmente el bloque administrativo y elevó el informe a la Coordinación Zonal.
+                    </p>
+                </div>
+
+                <div class="bg-gradient-to-br from-navy to-steel text-white rounded-3xl p-6 sm:p-8 shadow-xl reveal-right flex flex-col justify-center">
+                    <span class="inline-block w-fit px-3 py-1 rounded-lg bg-gold text-navy-dark text-xs font-bold mb-4">12 de octubre de 2023</span>
+                    <h3 class="font-serif text-2xl font-bold mb-3">Cubierta metálica e iluminación LED</h3>
+                    <p class="text-slate-200 leading-relaxed mb-6">
+                        Un avance tangible en la recuperación de espacios se concretó cuando la <strong>Prefectura de El Oro</strong> —encabezada por el prefecto <strong>Clemente Bravo</strong>— inauguró una cubierta metálica con iluminación LED en el patio del colegio.
+                    </p>
+                    <div class="bg-white/10 rounded-2xl p-5 border border-gold/30 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-gold/20 text-gold-light flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <p class="text-sm text-slate-100">
+                            Obra recibida por el entonces rector <strong>José Flores</strong>, habilitando un área protegida de la intemperie para actos académicos y actividades recreativas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         10. VIDA ESTUDIANTIL, LOGROS Y PRESENTE (2020–2026)
+         ========================================================= -->
+    <section id="presente" data-slide-title="Vida Estudiantil y Actualidad" class="slide-section py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-100/80 border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-navy/10 text-navy text-xs font-bold uppercase tracking-wider mb-3">Capítulo VI &middot; 2020–2026</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mb-4">Vida Estudiantil, Logros y Presente</h2>
+                <p class="text-slate-600">Excelencia académica, innovación tecnológica, deporte y orgullo carmelino en la década actual.</p>
+            </div>
+
+            <!-- Cuadrícula de logros recientes -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 card-hover reveal">
+                    <span class="text-xs font-bold uppercase text-steel tracking-wider">Noviembre de 2024</span>
+                    <h3 class="font-serif text-lg font-bold text-navy mt-1 mb-2">Robótica con Arduino</h3>
+                    <p class="text-sm text-slate-600">Estudiantes de la figura profesional de <strong>Informática</strong> desarrollaron prototipos de robótica basados en tecnología Arduino, destacados por <em>Diario Correo</em>.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 shadow-sm border-2 border-gold card-hover reveal">
+                    <span class="text-xs font-bold uppercase text-gold-dark tracking-wider">12 de marzo de 2025</span>
+                    <h3 class="font-serif text-lg font-bold text-navy mt-1 mb-2">Graduación de 368 Bachilleres</h3>
+                    <p class="text-sm text-slate-600 mb-2">Ceremonia presidida por el rector <strong>Lic. Edmundo Ruiz</strong>. Mejor bachiller: <strong>Nahomi Jamilet Durán Jumbo</strong> (Contabilidad).</p>
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-soft text-navy font-bold text-xs border border-gold/40">
+                        Promedio: <span class="counter-decimal" data-target="9.94">0.00</span> / 10
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 card-hover reveal">
+                    <span class="text-xs font-bold uppercase text-steel tracking-wider">16 de enero de 2020</span>
+                    <h3 class="font-serif text-lg font-bold text-navy mt-1 mb-2">Campeonas Intercolegiales</h3>
+                    <p class="text-sm text-slate-600">La selección femenina se coronó campeona Superior de la Copa Diario Correo, superando al Colegio José Ochoa León en el clásico estudiantil pasajeño.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 card-hover reveal">
+                    <span class="text-xs font-bold uppercase text-steel tracking-wider">Civismo 2025–2026</span>
+                    <h3 class="font-serif text-lg font-bold text-navy mt-1 mb-2">Consejo y Juramento</h3>
+                    <p class="text-sm text-slate-600">Posesión del Consejo Estudiantil 2025–2026 (4 de agosto de 2025) y Juramento de la Bandera 2026 de aproximadamente <strong>300 estudiantes</strong> de 3.º de bachillerato.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 card-hover reveal">
+                    <span class="text-xs font-bold uppercase text-steel tracking-wider">Cultura</span>
+                    <h3 class="font-serif text-lg font-bold text-navy mt-1 mb-2">XXXV Festival Lira de Oro</h3>
+                    <p class="text-sm text-slate-600">Participación destacada en declamación: <strong>Damalys Misell Córdoba Males</strong> obtuvo la presea <strong>Lira de Plata</strong> (segundo lugar).</p>
+                </div>
+
+                <div class="bg-navy text-white rounded-3xl p-6 shadow-lg border border-gold/40 card-hover reveal">
+                    <span class="text-xs font-bold uppercase text-gold-light tracking-wider">Octubre de 2026</span>
+                    <h3 class="font-serif text-lg font-bold mt-1 mb-2">Gran Pregón del Reencuentro</h3>
+                    <p class="text-sm text-slate-200">Por los 61 años, una banda de gala de exalumnos encabezó el desfile desde Ochoa León y Av. Jubones hasta el cierre con la <strong>Fiesta Carmelina</strong>.</p>
+                </div>
+            </div>
+
+            <!-- Personalidades destacadas -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 reveal">
+                <h3 class="font-serif text-2xl font-bold text-navy mb-5 text-center sm:text-left">Personalidades vinculadas al plantel</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="p-4 rounded-2xl bg-cream border border-slate-100">
+                        <h4 class="font-bold text-navy">Carlos Falquez Batallas</h4>
+                        <p class="text-xs text-gold-dark font-semibold mb-1">Exrector y dirigente</p>
+                        <p class="text-sm text-slate-600">Tres veces legislador, prefecto de El Oro (1992–1996) y alcalde de Machala (2005–2014).</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cream border border-slate-100">
+                        <h4 class="font-bold text-navy">Ing. Irma Pazmiño García</h4>
+                        <p class="text-xs text-gold-dark font-semibold mb-1">Exalumna y rectora</p>
+                        <p class="text-sm text-slate-600">Asumió la conducción del plantel en enero de 2009 tras una trayectoria ligada a la comunidad.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cream border border-slate-100">
+                        <h4 class="font-bold text-navy">Robinson Benítez («De Vincho»)</h4>
+                        <p class="text-xs text-gold-dark font-semibold mb-1">Artista plástico y docente UTMACH</p>
+                        <p class="text-sm text-slate-600">El portal cultural municipal de Pasaje registra sus estudios secundarios en los colegios José Ochoa León y Carmen Mora de Encalada.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         11. NOTA METODOLÓGICA Y FOOTER
+         ========================================================= -->
+    <section id="metodologia" data-slide-title="Nota Metodológica" class="slide-section py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto reveal">
+            <div class="bg-gold-soft border border-gold/40 rounded-3xl p-6 sm:p-8">
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-navy mb-3 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-gold-dark flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    Nota metodológica sobre vacíos documentales
+                </h2>
+                <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                    Pese a que los registros públicos permiten reconstruir con solidez la fundación, la infraestructura, la evolución académica y la actualidad del plantel, <strong>no se identificaron fuentes primarias verificables que describan los símbolos institucionales propios del colegio</strong> (bandera, escudo y letra o música de su himno oficial, con sus respectivos autores).
+                </p>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                    Si bien un documento digital sobre reseñas históricas locales enumera una bandera de colores amarillo, verde y blanco junto al himno del Prof. Rodrigo Flores García, el contexto textual corresponde al ámbito cantonal o parroquial de Pasaje y no debe atribuirse erróneamente a la unidad educativa. Para elaborar una monografía institucional definitiva, resultaría indispensable contrastar estos hallazgos con el archivo histórico interno del plantel, en particular las actas originales del Concejo Cantonal de 1965 y las resoluciones ministeriales emitidas desde entonces.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-navy-dark text-slate-300 py-10 px-4 sm:px-6 lg:px-8 border-t border-gold/30">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-serif text-lg font-bold text-white">Unidad Educativa Carmen Mora de Encalada</p>
+                <p class="text-xs text-slate-400 mt-1">Pasaje, El Oro, Ecuador &middot; Código AMIE 07H00821 &middot; 1965–2026</p>
+            </div>
+            <div class="text-xs text-slate-400">
+                <a href="#inicio" class="hover:text-gold-light transition-colors font-medium">Volver arriba &uarr;</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT: ANIMACIONES, CONTADORES, BUSCADOR Y MODO PRESENTACIÓN
+         ========================================================= -->
+    <script>
+        // 1. Barra de progreso de lectura
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            document.getElementById('reading-progress').style.width = scrolled + '%';
+        });
+
+        // 2. Menú hamburguesa móvil
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            menu.classList.toggle('hidden');
+            openIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.add('hidden');
+            document.getElementById('menu-icon-open').classList.remove('hidden');
+            document.getElementById('menu-icon-close').classList.add('hidden');
+        }
+
+        // 3. Animaciones al hacer scroll (Intersection Observer)
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // 4. Contadores animados (enteros y decimales)
+        const animatedCounters = new Set();
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !animatedCounters.has(entry.target)) {
+                    animatedCounters.add(entry.target);
+                    const el = entry.target;
+                    const isDecimal = el.classList.contains('counter-decimal');
+                    const target = parseFloat(el.getAttribute('data-target'));
+                    const duration = 1400;
+                    const startTime = performance.now();
+
+                    function update(currentTime) {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        const value = target * eased;
+
+                        if (isDecimal) {
+                            el.textContent = value.toFixed(2).replace('.', ',');
+                        } else {
+                            el.textContent = Math.floor(value);
+                        }
+
+                        if (progress < 1) {
+                            requestAnimationFrame(update);
+                        } else {
+                            el.textContent = isDecimal ? target.toFixed(2).replace('.', ',') : target;
+                        }
+                    }
+                    requestAnimationFrame(update);
+                }
+            });
+        }, { threshold: 0.35 });
+
+        document.querySelectorAll('.counter, .counter-decimal').forEach(el => {
+            counterObserver.observe(el);
+        });
+
+        // 5. Buscador de rectores y autoridades
+        function filterRectores() {
+            const query = document.getElementById('rector-search').value.toLowerCase();
+            const rows = document.querySelectorAll('#rectores-tbody tr');
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(query) ? '' : 'none';
+            });
+        }
+
+        // 6. Modo Presentación (Diapositivas)
+        const slides = Array.from(document.querySelectorAll('.slide-section'));
+        let isPresentationMode = false;
+        let currentSlideIndex = 0;
+
+        function updatePresentationUI() {
+            const counter = document.getElementById('slide-counter');
+            const name = document.getElementById('slide-name');
+            counter.textContent = `${currentSlideIndex + 1} / ${slides.length}`;
+            name.textContent = slides[currentSlideIndex].getAttribute('data-slide-title') || `Sección ${currentSlideIndex + 1}`;
+            
+            slides.forEach((s, i) => {
+                s.classList.toggle('slide-active-ring', isPresentationMode && i === currentSlideIndex);
+            });
+        }
+
+        function goToSlide(index) {
+            if (index < 0) index = 0;
+            if (index >= slides.length) index = slides.length - 1;
+            currentSlideIndex = index;
+            slides[currentSlideIndex].scrollIntoView({ behavior: 'smooth', block: 'start' });
+            updatePresentationUI();
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < slides.length - 1) goToSlide(currentSlideIndex + 1);
+        }
+
+        function prevSlide() {
+            if (currentSlideIndex > 0) goToSlide(currentSlideIndex - 1);
+        }
+
+        function startPresentation() {
+            if (!isPresentationMode) togglePresentationMode();
+            goToSlide(1);
+        }
+
+        function togglePresentationMode() {
+            isPresentationMode = !isPresentationMode;
+            const controls = document.getElementById('presentation-controls');
+            const btnText = document.getElementById('pres-btn-text');
+
+            if (isPresentationMode) {
+                controls.classList.remove('hidden');
+                controls.classList.add('flex');
+                if (btnText) btnText.textContent = 'Salir';
+                updatePresentationUI();
+            } else {
+                controls.classList.add('hidden');
+                controls.classList.remove('flex');
+                if (btnText) btnText.textContent = 'Presentación';
+                slides.forEach(s => s.classList.remove('slide-active-ring'));
+            }
+        }
+
+        // Navegación con flechas del teclado en modo presentación
+        window.addEventListener('keydown', (e) => {
+            if (!isPresentationMode) return;
+            if (document.activeElement.tagName === 'INPUT') return;
+            if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                e.preventDefault();
+                prevSlide();
+            } else if (e.key === 'Escape') {
+                togglePresentationMode();
+            }
+        });
+    </script>
+</body>
+</html>
