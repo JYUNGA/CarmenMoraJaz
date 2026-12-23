@@ -124,6 +124,79 @@
             border-color: rgba(212, 160, 23, 0.5);
         }
     </style>
+    <!-- Estilos exclusivos para impresión en A4 -->
+<style>
+    @media print {
+        @page { size: A4; margin: 15mm 14mm; }
+        
+        body {
+            background: #ffffff !important;
+            color: #1a1a1a !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        
+        /* Ocultar elementos que no sirven en papel */
+        #navbar,
+        #presentation-controls,
+        #mobile-menu,
+        #reading-progress,
+        .fixed,
+        .sticky,
+        button,
+        a[href^="#"] {
+            display: none !important;
+        }
+        
+        /* Mantener contenido visible en impresión */
+        .reveal,
+        .reveal-left,
+        .reveal-right {
+            opacity: 1 !important;
+            transform: none !important;
+        }
+        
+        /* Fondo blanco en hero y secciones oscuras */
+        .hero-pattern,
+        section.bg-navy-dark,
+        section.bg-slate-100\\/80,
+        section.bg-gradient-to-br {
+            background: #ffffff !important;
+            color: #0f2544 !important;
+        }
+        
+        /* Saltos de página entre secciones principales */
+        section {
+            break-after: page;
+        }
+        section:last-child {
+            break-after: avoid;
+        }
+        
+        /* Evitar que tarjetas/tablas se rompan */
+        .card-hover,
+        .bg-white,
+        table,
+        .grid {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        
+        /* Tamaños de letra para papel */
+        h1 { font-size: 22pt !important; line-height: 1.2 !important; }
+        h2 { font-size: 18pt !important; line-height: 1.3 !important; }
+        h3 { font-size: 14pt !important; line-height: 1.3 !important; }
+        h4 { font-size: 12pt !important; }
+        p, td, th, span, div {
+            font-size: 9.5pt !important;
+            line-height: 1.35 !important;
+        }
+        
+        /* Ajustar contenedores */
+        .max-w-7xl { max-width: 100% !important; }
+        .px-4, .px-6, .px-8 { padding-left: 4mm !important; padding-right: 4mm !important; }
+    }
+</style>
 </head>
 <body class="bg-cream text-slate-800 font-sans antialiased selection:bg-gold/30 selection:text-navy">
 
@@ -284,40 +357,23 @@
                 </div>
 
                 <!-- Ilustración Vectorial Institucional / Emblema Conmemorativo -->
-                <div class="lg:col-span-5 flex justify-center reveal-right active">
-                    <div class="relative w-full max-w-md bg-white/5 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl text-center">
-                        <div class="w-40 h-40 sm:w-48 sm:h-48 mx-auto mb-5 relative">
-                            <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
-                                <!-- Laurel y círculo exterior -->
-                                <circle cx="100" cy="100" r="92" fill="none" stroke="#d4a017" stroke-width="3" stroke-dasharray="6 4"/>
-                                <circle cx="100" cy="100" r="82" fill="#09172b" stroke="#f1c40f" stroke-width="2"/>
-                                <!-- Fachada estilizada académica -->
-                                <path d="M48 128 L152 128 L152 136 L48 136 Z" fill="#d4a017"/>
-                                <path d="M56 84 L100 54 L144 84 Z" fill="#1e4976" stroke="#f1c40f" stroke-width="2"/>
-                                <!-- Columnas -->
-                                <rect x="64" y="88" width="10" height="40" rx="2" fill="#f8fafc"/>
-                                <rect x="85" y="88" width="10" height="40" rx="2" fill="#f8fafc"/>
-                                <rect x="106" y="88" width="10" height="40" rx="2" fill="#f8fafc"/>
-                                <rect x="127" y="88" width="10" height="40" rx="2" fill="#f8fafc"/>
-                                <!-- Libro abierto -->
-                                <path d="M100 144 C90 138 75 138 66 144 L66 158 C75 152 90 152 100 158 C110 152 125 152 134 158 L134 144 C125 138 110 138 100 144 Z" fill="#f1c40f"/>
-                                <!-- Estrella superior -->
-                                <polygon points="100,26 104,37 116,37 106,44 110,55 100,48 90,55 94,44 84,37 96,37" fill="#f1c40f"/>
-                            </svg>
-                        </div>
-                        <h2 class="font-serif text-2xl font-bold text-gold-light tracking-wide">61.º Aniversario</h2>
-                        <p class="text-sm text-slate-300 mt-1">Octubre de 2026 &middot; Pasaje, El Oro</p>
-                        <div class="mt-5 pt-4 border-t border-white/10 text-xs text-slate-300 space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span>Calle José Ochoa León y Av. Jubones</span>
-                                <span class="px-2.5 py-1 rounded-md bg-gold/20 text-gold-light font-semibold">Desde 1965</span>
-                            </div>
-                            <p class="text-center text-gold-light/90 font-medium pt-1">
-                                Presentado por: <strong class="text-white">Jazmin Paulette Yunga Jiménez</strong>
-                            </p>
-                        </div>
-                    </div>
-                </div>
+<div class="lg:col-span-5 flex justify-center reveal-right active">
+    <div class="relative w-full max-w-md bg-white/5 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl text-center">
+        <img src="escudo.webp" alt="Escudo Unidad Educativa Carmen Mora de Encalada" 
+             class="w-48 h-48 sm:w-64 sm:h-64 mx-auto mb-5 object-contain drop-shadow-xl rounded-2xl bg-white p-3 border border-gold/30">
+        <h2 class="font-serif text-2xl font-bold text-gold-light tracking-wide">61.º Aniversario</h2>
+        <p class="text-sm text-slate-300 mt-1">Octubre de 2026 &middot; Pasaje, El Oro</p>
+        <div class="mt-5 pt-4 border-t border-white/10 text-xs text-slate-300 space-y-2">
+            <div class="flex items-center justify-between">
+                <span>Calle José Ochoa León y Av. Jubones</span>
+                <span class="px-2.5 py-1 rounded-md bg-gold/20 text-gold-light font-semibold">Desde 1965</span>
+            </div>
+            <p class="text-center text-gold-light/90 font-medium pt-1">
+                Presentado por: <strong class="text-white">Jazmin Paulette Yunga Jiménez</strong>
+            </p>
+        </div>
+    </div>
+</div>
             </div>
         </div>
     </section>
